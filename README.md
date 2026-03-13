@@ -42,3 +42,10 @@ from itables import show
 show(df.toPandas())
 ```
 
+# Taking it further
+
+If you get this setup in a repo in which you are already developing wheels
+for Databricks jobs you will be able to import and run that code which
+makes for a faster Databricks experience.  Do note that `databricks-connect`
+can conflict with `pyspark`.
+
