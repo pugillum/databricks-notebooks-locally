@@ -1,4 +1,4 @@
-# Setup to run notebook against Databricks
+# 🏗️ How this project was setup
 
 This uses uv which can be setup using `uv init`
 
@@ -15,4 +15,30 @@ uv add --dev ipykernel
 ```
 
 
+# 🤷 How to use it
+
+1. Ensure the databricks-connect matches the version of your cluster
+2. Fill in the profile and cluster ID in the notebook
+3. Run things in the notebook
+
+This then runs your local machine as a driver linked to the workers of the cluster.
+
+# 🛑 Limitations
+
+This doesn't have everything that you have in the Databricks environment, so you cannot use:
+- dbutils
+- the display function
+
+For dbutils if you want to see file info you can better use the databricks CLI
+
+For displaying the output of a query you can use the very simple `.show()` function.
+Alternatively you can conver to a pandas dataframe and use `.display()`.
+Even better you can use `itables`
+
+```python
+%pip install itables
+
+from itables import show
+show(df.toPandas())
+```
 
